@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Smart Shopping List</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <h1>🛒 Smart Shopping List</h1>
+        <div class="container">
+            <section>
+            <h2>Recordar producto</h2>
+            <div class="input-group">
+                <input type="text" id="productInput" placeholder="Add new product">
+                <button onclick="addProduct()">Add to 'Don't Forget'</button>
+            </div>
+            </section>
+
+            <section>
+            <h2>Lista para hoy</h2>
+            <ul id="currentList"></ul>
+            </section>
+
+            <section>
+            <h2>Productos habituales</h2>
+            <ul id="frequentList"></ul>
+            </section>
+        </div>
+        <script src="app.js"></script>
+    </body>
+
+</html>
