@@ -104,3 +104,72 @@ li {
 .product-name{
     width: 75%;
 }
+
+#currentList.dragover {
+  background-color: #e6f0ff;
+  border: 2px dashed #007bff;
+  border-radius: 0.7rem;
+  transition: background-color 0.2s ease, border 0.2s ease;
+}
+
+.draggable {
+  cursor: grab;
+}
+
+.draggable:active {
+  cursor: grabbing;
+  opacity: 0.6;
+}
+
+#currentList.drop-target {
+  outline: 2px dashed #007bff;
+  background-color: #e9f5ff;
+}
+
+#currentList.dragover {
+  background-color: #e6f0ff;
+  border: 2px dashed #007bff;
+  border-radius: 0.7rem;
+  transition: background-color 0.2s ease, border 0.2s ease;
+}
+
+li.pressing {
+  background-color: #cce5ff;
+  box-shadow: 0 0 0 2px #007bff33;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#toast {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #007bff;
+  color: white;
+  padding: 0.8rem 1.2rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  z-index: 1000;
+  font-size: 0.95rem;
+}
+
+#toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-10px);
+}
+
+
+#toast.success {
+  background-color: #28a745;
+}
+
+#toast.error {
+  background-color: #dc3545;
+}
+
+#toast.info {
+  background-color: #007bff;
+}
