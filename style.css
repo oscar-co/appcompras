@@ -1,175 +1,175 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
 
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 body {
-  font-family: 'Inter', sans-serif;
-  background-color: #f2f4f8;
-  padding: 1rem;
-  color: #333;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+    font-family: 'Inter', sans-serif;
+    background-color: #f2f4f8;
+    padding: 1rem;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 h1 {
-  text-align: center;
-  margin-bottom: 1.5rem;
-  font-weight: 600;
-  font-size: 1.6rem;
-  color: #111;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+    font-size: 1.6rem;
+    color: #111;
 }
 
 .container {
-  width: 100%;
-  max-width: 500px;
+    width: 100%;
+    max-width: 500px;
 }
 
 section {
-  background-color: white;
-  border-radius: 1rem;
-  padding: 1.5rem;
-  margin-bottom: 1.5rem;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    background-color: white;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
 }
 
 h2 {
-  font-size: 1.2rem;
-  margin-bottom: 1rem;
-  color: #111;
-  font-weight: 600;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    color: #111;
+    font-weight: 600;
 }
 
 .input-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
 }
 
 input[type="text"] {
-  padding: 0.8rem 1rem;
-  border-radius: 0.5rem;
-  border: 1px solid #ccc;
-  font-size: 1rem;
-  outline: none;
-  transition: border-color 0.3s;
-  width: 100%;
+    padding: 0.8rem 1rem;
+    border-radius: 0.5rem;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s;
+    width: 100%;
 }
 
 input[type="text"]:focus {
-  border-color: #007bff;
+    border-color: #007bff;
 }
 
 button {
-  padding: 0.75rem 1rem;
-  background-color: #007bff;
-  color: white;
-  border: none;
-  border-radius: 0.5rem;
-  font-size: 1rem;
-  cursor: pointer;
-  transition: background-color 0.3s;
-  width: 100%;
+    padding: 0.75rem 1rem;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    width: 100%;
 }
 
 button:hover {
-  background-color: #0056b3;
+    background-color: #0056b3;
 }
 
 ul {
-  list-style: none;
-  margin-top: 1rem;
-  padding: 0;
+    list-style: none;
+    margin-top: 1rem;
+    padding: 0;
 }
 
 li {
-  display: flex;
-  align-items: center;
-  padding: 0.8rem 1rem;
-  margin-bottom: 0.7rem;
-  border-radius: 0.7rem;
-  background-color: #f9f9f9;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-  font-size: 1rem;
+    display: flex;
+    align-items: center;
+    padding: 0.8rem 1rem;
+    margin-bottom: 0.7rem;
+    border-radius: 0.7rem;
+    background-color: #f9f9f9;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    font-size: 1rem;
 }
 
-.addingButton{
+.addingButton {
     width: 25%;
 }
 
-.product-name{
+.product-name {
     width: 75%;
 }
 
 #currentList.dragover {
-  background-color: #e6f0ff;
-  border: 2px dashed #007bff;
-  border-radius: 0.7rem;
-  transition: background-color 0.2s ease, border 0.2s ease;
+    background-color: #e6f0ff;
+    border: 2px dashed #007bff;
+    border-radius: 0.7rem;
+    transition: background-color 0.2s ease, border 0.2s ease;
 }
 
 .draggable {
-  cursor: grab;
+    cursor: grab;
 }
 
 .draggable:active {
-  cursor: grabbing;
-  opacity: 0.6;
+    cursor: grabbing;
+    opacity: 0.6;
 }
 
 #currentList.drop-target {
-  outline: 2px dashed #007bff;
-  background-color: #e9f5ff;
+    outline: 2px dashed #007bff;
+    background-color: #e9f5ff;
 }
 
 #currentList.dragover {
-  background-color: #e6f0ff;
-  border: 2px dashed #007bff;
-  border-radius: 0.7rem;
-  transition: background-color 0.2s ease, border 0.2s ease;
+    background-color: #e6f0ff;
+    border: 2px dashed #007bff;
+    border-radius: 0.7rem;
+    transition: background-color 0.2s ease, border 0.2s ease;
 }
 
 li.pressing {
-  background-color: #cce5ff;
-  box-shadow: 0 0 0 2px #007bff33;
-  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    background-color: #cce5ff;
+    box-shadow: 0 0 0 2px #007bff33;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 #toast {
-  position: fixed;
-  bottom: 2rem;
-  left: 50%;
-  transform: translateX(-50%);
-  background-color: #007bff;
-  color: white;
-  padding: 0.8rem 1.2rem;
-  border-radius: 0.5rem;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.4s ease, transform 0.4s ease;
-  z-index: 1000;
-  font-size: 0.95rem;
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #007bff;
+    color: white;
+    padding: 0.8rem 1.2rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    z-index: 1000;
+    font-size: 0.95rem;
 }
 
 #toast.show {
-  opacity: 1;
-  transform: translateX(-50%) translateY(-10px);
+    opacity: 1;
+    transform: translateX(-50%) translateY(-10px);
 }
 
 
 #toast.success {
-  background-color: #28a745;
+    background-color: #28a745;
 }
 
 #toast.error {
-  background-color: #dc3545;
+    background-color: #dc3545;
 }
 
 #toast.info {
-  background-color: #007bff;
+    background-color: #007bff;
 }
