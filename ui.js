@@ -101,5 +101,5 @@ export function showToast(message, type = "info") {
   toast.classList.add("show", type);
   setTimeout(() => {
     toast.classList.remove("show", type);
-  }, 3000);
+  }, 1000);
 }
