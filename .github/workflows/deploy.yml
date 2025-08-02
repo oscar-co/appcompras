@@ -1,0 +1,25 @@
+name: 🚀 Deploy appcompras to VPS
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repo
+      uses: actions/checkout@v4
+
+    - name: Setup SSH access to VPS
+      run: |
+        mkdir -p ~/.ssh
+        echo "${{ secrets.VPS_SSH_KEY }}" > ~/.ssh/github_deploy
+        chmod 600 ~/.ssh/github_deploy
+        ssh-keyscan -H 31.97.77.157 >> ~/.ssh/known_hosts
+
+    - name: Rsync to VPS /appcompras
+      run: |
+        rsync -avz --delete -e "ssh -i ~/.ssh/github_deploy" \
+          ./appcompras/ root@31.97.77.157:/var/www/ocoprojects.online/appcompras/

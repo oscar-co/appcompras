@@ -41,6 +41,12 @@ export function markAsBought(name) {
   saveData();
 }
 
+export function removeElementFromActualList(name){
+
+  currentList = currentList.filter(item => item !== name);
+  saveData();
+}
+
 export function isInCurrentList(name) {
   return currentList.includes(name);
 }

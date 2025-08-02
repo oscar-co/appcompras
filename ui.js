@@ -1,6 +1,6 @@
 // ui.js
 
-import { getCurrentList, getFrequentProducts, addToCurrentList, markAsBought, isInCurrentList, saveData } from './storage.js';
+import { getCurrentList, getFrequentProducts, addToCurrentList, markAsBought, removeElementFromActualList, isInCurrentList, saveData } from './storage.js';
 
 export function renderLists() {
   const currentUl = document.getElementById("currentList");
@@ -26,15 +26,24 @@ export function renderLists() {
       span.className = "product-name";
       span.textContent = name;
 
-      const btn = document.createElement("button");
-      btn.textContent = "✔";
-      btn.addEventListener("click", () => {
+      const btnBought = document.createElement("button");
+      btnBought.textContent = "✔";
+      btnBought.classList.add("addingButton");
+      btnBought.addEventListener("click", () => {
         markAsBought(name);
+        renderLists();
+      });
+      const btnRemove = document.createElement("button");
+      btnRemove.textContent = "x";
+      btnRemove.classList.add("removingButton");
+      btnRemove.addEventListener("click", () => {
+        removeElementFromActualList(name);
         renderLists();
       });
 
       li.appendChild(span);
-      li.appendChild(btn);
+      li.appendChild(btnBought);
+      li.appendChild(btnRemove)
       currentUl.appendChild(li);
     });
   }
