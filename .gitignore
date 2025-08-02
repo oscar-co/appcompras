@@ -1,0 +1,27 @@
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Archivos de configuración del editor
+.vscode/
+.idea/
+
+# Archivos personales
+TODO.md
+
+# Dependencias (si usas npm o yarn)
+node_modules/
+
+# Build/PWA outputs
+dist/
+build/
+
+# Archivos temporales
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Cache
+.cache/
+.pnpm-store/
