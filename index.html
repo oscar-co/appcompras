@@ -1,35 +1,49 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart Shopping List</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Shopping List</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#007bff" />
 </head>
-<div id="toast"></div>
+
 <body>
-    <h1>🛒 Smart Shopping List</h1>
-    <div class="container">
-        <section>
-            <h2>Recordar producto</h2>
-            <div class="input-group">
-                <input type="text" id="productInput" placeholder="Add new product">
-                <button onclick="addProduct()">Añadir a lista de la semana</button>
-            </div>
-        </section>
+  <h1>Lista de la compra</h1>
+  <div class="container">
+    <section>
+      <h2>Recordar producto</h2>
+      <div class="input-group">
+        <input type="text" id="productInput" placeholder="Add new product" />
+        <button onclick="">Añadir a lista de la semana</button>
+      </div>
+    </section>
 
-        <section>
-            <h2>Lista para hoy</h2>
-            <ul id="currentList"></ul>
-        </section>
+    <section>
+      <h2>Lista para hoy</h2>
+      <ul id="currentList"></ul>
+    </section>
 
-        <section>
-            <h2>Productos habituales</h2>
-            <ul id="frequentList"></ul>
-        </section>
-    </div>
-    <script type="module" src="main.js"></script>
+    <section>
+      <h2>Productos habituales</h2>
+      <ul id="frequentList"></ul>
+    </section>
+  </div>
+
+  <div id="toast"></div>
+
+  <script type="module" src="main.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/serviceWorker.js')
+          .then(reg => console.log('Service Worker registrado:', reg))
+          .catch(err => console.error('Error al registrar SW:', err));
+      });
+    }
+  </script>
 </body>
 
 </html>
