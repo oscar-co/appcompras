@@ -9,3 +9,21 @@ document.addEventListener("DOMContentLoaded", () => {
   renderLists();
   setupGlobalEvents();
 });
+
+export function handleAddProduct() {
+  const input = document.getElementById("productInput");
+  const name = input.value.trim();
+
+  if (!name) return;
+
+  const added = addToCurrentList(name);
+
+  if (added) {
+    renderLists();
+    showToast(`Producto añadido: ${name}`, "success");
+  } else {
+    showToast(`Ya está en la lista: ${name}`, "error");
+  }
+
+  input.value = "";
+}
