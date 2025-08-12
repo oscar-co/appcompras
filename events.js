@@ -1,6 +1,8 @@
 // events.js
 import { addToCurrentList } from './storage.js';
 import { renderLists, showToast } from './ui.js';
+import { handleAddProduct } from './main.js';
+
 
 export function setupGlobalEvents() {
   const input = document.getElementById("productInput");
@@ -10,17 +12,11 @@ export function setupGlobalEvents() {
   input.addEventListener("keydown", function (event) {
     if (event.key === "Enter") {
       event.preventDefault();
-      const name = input.value.trim();
-      if (!name) return;
-      if (addToCurrentList(name)) {
-        renderLists();
-        showToast(`Añadido a la lista: ${name}`, "success");
-      } else {
-        showToast(`Ya está en la lista: ${name}`, "error");
-      }
-      input.value = "";
+      handleAddProduct();
     }
   });
+  document.getElementById("addButton").addEventListener("click", handleAddProduct);
+
 
   // Drag & Drop para añadir desde productos frecuentes
   currentUl.addEventListener("dragenter", (e) => {
