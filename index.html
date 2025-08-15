@@ -17,13 +17,12 @@
     <section>
       <h2>Lista para proxima compra</h2>
       <ul id="currentList"></ul>
-    </section>
-
-    <section>
+  
       <h2>Recordar producto</h2>
       <div class="input-group">
-        <input type="text" id="productInput" placeholder="Add new product" />
-        <button id="addButton">Añadir a lista de la semana</button>
+        <input type="text" id="productInput" placeholder="Añadir nuevo producto" list="productSuggestions" />
+        <datalist id="productSuggestions"></datalist>
+        <!-- <button id="addButton">Añadir a lista de la semana</button> -->
       </div>
     </section>
 

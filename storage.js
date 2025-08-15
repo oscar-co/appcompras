@@ -8,6 +8,22 @@ export function loadData() {
   frequentProducts = JSON.parse(localStorage.getItem("frequentProducts")) || {};
 }
 
+function normalizeText(str) {
+  return (str ?? "")
+    .toString()
+    .toLowerCase()
+    .normalize("NFD")                  // separa caracteres base de acentos
+    .replace(/\p{Diacritic}/gu, "");   // elimina los acentos
+}
+
+export function getMatchProducts(word) {
+  const obj = JSON.parse(localStorage.getItem("frequentProducts") || "{}");
+  const keys = Object.keys(obj);
+  const query = normalizeText(word);
+
+  return keys.filter(name => normalizeText(name).includes(query));
+}
+
 export function saveData() {
   localStorage.setItem("currentList", JSON.stringify(currentList));
   localStorage.setItem("frequentProducts", JSON.stringify(frequentProducts));

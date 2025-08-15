@@ -1,26 +1,53 @@
 // events.js
-import { addToCurrentList } from './storage.js';
+import { addToCurrentList, getMatchProducts } from './storage.js';
 import { renderLists, showToast } from './ui.js';
 import { handleAddProduct } from './main.js';
 
 
 export function setupGlobalEvents() {
-  const input = document.getElementById("productInput");
+  const productInput = document.getElementById("productInput");
   const currentUl = document.getElementById("currentList");
+  const suggestionList = document.getElementById("productSuggestions");
 
   // Añadir producto con Enter
-  input.addEventListener("keydown", function (event) {
+  productInput.addEventListener("keydown", function (event) {
     if (event.key === "Enter") {
       event.preventDefault();
       handleAddProduct();
     }
   });
-  document.getElementById("addButton").addEventListener("click", handleAddProduct);
 
+  productInput.addEventListener("input", (e) => {
+    const value = e.target.value;
+    const matches = getMatchProducts(value);
+
+    suggestionList.innerHTML = "";
+
+    matches.forEach(name => {
+      const option = document.createElement("option");
+      option.value = name;
+      suggestionList.appendChild(option);
+    });
+  });
+
+  // Detectar selección y añadir producto directamente
+  // productInput.addEventListener("change", (e) => {
+  //   const value = e.target.value.trim();
+
+  //   // Comprobar si el valor seleccionado es una sugerencia
+  //   const matches = getMatchProducts(value);
+  //   if (matches.includes(value)) {
+  //     handleAddProduct();
+  //     productInput.value = ""; // limpiar input
+  //   }
+  // });
+
+  document.getElementById("addButton").addEventListener("click", handleAddProduct);
 
   // Drag & Drop para añadir desde productos frecuentes
   currentUl.addEventListener("dragenter", (e) => {
     e.preventDefault();
+    console.log("dragenter sobre currentList");
     currentUl.classList.add("dragover");
   });
 
@@ -30,6 +57,7 @@ export function setupGlobalEvents() {
 
   currentUl.addEventListener("dragleave", (e) => {
     e.preventDefault();
+    console.log("dragleave sobre currentList");
     currentUl.classList.remove("dragover");
   });
 
