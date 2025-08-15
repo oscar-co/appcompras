@@ -1,201 +1,162 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
 
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+/* ===== PALETA (pocos colores) ===== */
+:root{
+  --bg:#E1E9C9;           /* fondo */
+  --surface:#CADCAE;
+  --blocks: #B2CB8B;      /* tarjetas */
+  --text:#0f172a;         /* texto principal */
+  --muted:#6b7280;        /* secundario */
+  --border:#7ADAA5;       /* bordes suaves */
+
+  --primary:#00809D;      /* índigo elegante */
+  --primary-600:#000000;
+
+  --success:#16a34a;      /* solo para toast éxito */
+  --error:#dc2626;        /* solo para toast error */
 }
 
-body {
-    font-family: 'Inter', sans-serif;
-    background-color: #f2f4f8;
-    padding: 1rem;
-    color: #333;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+/* ===== RESET SUAVE ===== */
+*{ box-sizing:border-box; margin:0; padding:0 }
+html,body{ height:100% }
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  padding:1.5rem;
+  display:flex; flex-direction:column; align-items:center;
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
 }
 
-h1 {
-    text-align: center;
-    margin-bottom: 1.5rem;
-    font-weight: 600;
-    font-size: 1.6rem;
-    color: #111;
+/* ===== TITULARES ===== */
+h1{
+  text-align:center;
+  margin-bottom:1.6rem;
+  font-weight:700;
+  font-size:1.9rem;
+  color:#0b1220;
+  letter-spacing:.2px;
+}
+h2{
+  font-size:1.1rem;
+  margin-bottom:1rem;
+  color:#0b1220;
+  font-weight:600;
 }
 
-.container {
-    width: 100%;
-    max-width: 500px;
+/* ===== CONTENEDORES ===== */
+.container{ width:100%; max-width:560px }
+section{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:1.25rem;
+  margin-bottom:1.2rem;
+  box-shadow:0 12px 30px rgba(10,18,40,.06);
 }
 
-section {
-    background-color: white;
-    border-radius: 1rem;
-    padding: 1.5rem;
-    margin-bottom: 1.5rem;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+/* ===== FORM ===== */
+.input-group{ display:flex; flex-direction:column; gap:.7rem }
+
+input[type="text"]{
+  width:100%;
+  padding:.8rem 1rem;
+  border-radius:12px;
+  border:1px solid var(--border);
+  background:#fff;
+  font-size:1rem;
+  outline:none;
+  transition:border-color .2s, box-shadow .2s, background .2s;
+}
+input[type="text"]::placeholder{ color:#9aa3b2 }
+input[type="text"]:focus{
+  border-color:var(--primary);
+  box-shadow:0 0 0 4px rgba(79,70,229,.14);
 }
 
-h2 {
-    font-size: 1.2rem;
-    margin-bottom: 1rem;
-    color: #111;
-    font-weight: 600;
+/* ===== BOTONES ===== */
+button{
+  width:100%;
+  border:none;
+  border-radius:12px;
+  padding:.7rem 1rem;
+  font-size:.95rem;
+  color:#fff;
+  background:var(--primary);
+  cursor:pointer;
+  transition:background .15s ease, transform .06s ease;
+}
+button:hover{ background:var(--primary-600) }
+button:active{ transform:translateY(1px) }
+
+/* botones dentro de la lista */
+.addingButton{ width:auto; background:var(--primary) }
+.addingButton:hover{ background:var(--primary-600) }
+
+.removingButton{
+  width:auto;
+  background:var(--error);
+}
+.removingButton:hover{ filter:brightness(.95) }
+
+/* ===== LISTAS ===== */
+ul{ list-style:none; margin-top:.9rem; padding:0 }
+
+li{
+  display:flex; align-items:center; gap:.6rem;
+  background:var(--blocks);
+  border:1px solid #edf0f5;
+  border-radius:12px;
+  padding:.75rem .9rem;
+  margin-bottom:.6rem;
+  font-size:1rem;
+  box-shadow:0 1px 2px rgba(10,18,40,.04);
+  transition:background .15s, border-color .15s;
+}
+li:hover{ background:#eef2f9; border-color:#e6ebf5 }
+
+.product-name{ flex:1; min-width:0 }
+
+/* ===== DRAG & DROP ===== */
+#currentList{
+  position:relative;
+  min-height:64px;              /* visible incluso vacío */
+  padding:.2rem;
+}
+.draggable{ cursor:grab }
+.draggable:active{ cursor:grabbing; opacity:.8 }
+
+li.pressing{
+  background:#e9ecfb;
+  box-shadow:0 0 0 2px rgba(79,70,229,.18) inset;
+  transition:background .2s, box-shadow .2s;
 }
 
-.input-group {
-    display: flex;
-    flex-direction: column;
-    gap: 0.8rem;
+/* estado al arrastrar encima */
+#currentList.dragover{
+  border:2px dashed var(--primary);
+  background:linear-gradient(180deg, rgba(79,70,229,.06), rgba(79,70,229,.03));
+  border-radius:14px;
+  animation:dropGlow .9s ease-in-out infinite alternate;
+}
+@keyframes dropGlow{
+  from{ box-shadow:0 0 0 0 rgba(79,70,229,.18) }
+  to  { box-shadow:0 6px 20px 0 rgba(79,70,229,.18) }
 }
 
-input[type="text"] {
-    padding: 0.8rem 1rem;
-    border-radius: 0.5rem;
-    border: 1px solid #ccc;
-    font-size: 1rem;
-    outline: none;
-    transition: border-color 0.3s;
-    width: 100%;
+/* ===== TOAST ===== */
+#toast{
+  position:fixed; bottom:2rem; left:50%; transform:translateX(-50%);
+  background:var(--primary);
+  color:#fff;
+  padding:.8rem 1.1rem;
+  border-radius:12px;
+  box-shadow:0 12px 30px rgba(10,18,40,.25);
+  opacity:0; pointer-events:none;
+  transition:opacity .35s ease, transform .35s ease;
+  z-index:1000; font-size:.95rem;
 }
-
-input[type="text"]:focus {
-    border-color: #007bff;
-}
-
-button {
-    padding: 0.75rem 1rem;
-    background-color: #007bff;
-    color: white;
-    border: none;
-    border-radius: 0.5rem;
-    font-size: 1rem;
-    cursor: pointer;
-    transition: background-color 0.3s;
-    width: 100%;
-}
-
-button:hover {
-    background-color: #0056b3;
-}
-
-ul {
-    list-style: none;
-    margin-top: 1rem;
-    padding: 0;
-}
-
-li {
-    display: flex;
-    align-items: center;
-    padding: 0.8rem 1rem;
-    margin-bottom: 0.7rem;
-    border-radius: 0.7rem;
-    background-color: #f9f9f9;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-    font-size: 1rem;
-}
-
-.addingButton {
-    width: 30%;
-}
-
-.removingButton {
-    width: 10%;
-    background-color: #ff4d4f;
-    color: white;
-    border: none;
-    border-radius: 0.5rem;
-    padding: 0.5rem 0.75rem;
-    margin-left: 0.5rem;
-    font-size: 1rem;
-    cursor: pointer;
-    transition: background-color 0.2s ease;
-}
-
-.removingButton:hover {
-  background-color: #cc0000;
-}
-
-.product-name {
-    width: 60%;
-}
-
-#currentList.dragover {
-    background-color: #e6f0ff;
-    border: 2px dashed #007bff;
-    border-radius: 0.7rem;
-    animation: pulseDrop 0.8s infinite alternate;
-}
-
-@keyframes pulseDrop {
-    from {
-        box-shadow: 0 0 0 0 rgba(0, 123, 255, 0.4);
-    }
-    to {
-        box-shadow: 0 0 10px 4px rgba(0, 123, 255, 0.2);
-    }
-}
-
-.draggable {
-    cursor: grab;
-}
-
-.draggable:active {
-    cursor: grabbing;
-    opacity: 0.6;
-}
-
-#currentList.drop-target {
-    outline: 2px dashed #007bff;
-    background-color: #e9f5ff;
-}
-
-#currentList.dragover {
-    background-color: #e6f0ff;
-    border: 2px dashed #007bff;
-    border-radius: 0.7rem;
-    transition: background-color 0.2s ease, border 0.2s ease;
-}
-
-li.pressing {
-    background-color: #cce5ff;
-    box-shadow: 0 0 0 2px #007bff33;
-    transition: background-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-#toast {
-    position: fixed;
-    bottom: 2rem;
-    left: 50%;
-    transform: translateX(-50%);
-    background-color: #007bff;
-    color: white;
-    padding: 0.8rem 1.2rem;
-    border-radius: 0.5rem;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.4s ease, transform 0.4s ease;
-    z-index: 1000;
-    font-size: 0.95rem;
-}
-
-#toast.show {
-    opacity: 1;
-    transform: translateX(-50%) translateY(-10px);
-}
-
-
-#toast.success {
-    background-color: #28a745;
-}
-
-#toast.error {
-    background-color: #dc3545;
-}
-
-#toast.info {
-    background-color: #007bff;
-}
+#toast.show{ opacity:1; transform:translateX(-50%) translateY(-10px) }
+#toast.success{ background:var(--success) }
+#toast.error{ background:var(--error) }
+#toast.info{ background:var(--primary) }
