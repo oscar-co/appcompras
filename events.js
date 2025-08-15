@@ -1,28 +1,43 @@
 // events.js
-import { addToCurrentList, getMatchProducts } from './storage.js';
+import { getMatchProducts, addToCurrentList } from './storage.js';
 import { renderLists, showToast } from './ui.js';
-import { handleAddProduct } from './main.js';
 
-
-export function setupGlobalEvents() {
+export function setupGlobalEvents({ onAddProduct } = {}) {
   const productInput = document.getElementById("productInput");
-  const currentUl = document.getElementById("currentList");
-  const suggestionList = document.getElementById("productSuggestions");
+  const currentUl    = document.getElementById("currentList");
+  const addBtn       = document.getElementById("addButton"); // ← ahora es opcional
 
-  // Añadir producto con Enter
-  productInput.addEventListener("keydown", function (event) {
+  // Solo son obligatorios el input y la UL de destino
+  if (!productInput || !currentUl) {
+    console.warn("[events] Faltan elementos OBLIGATORIOS:", { productInput, currentUl });
+    return;
+  }
+  if (!onAddProduct) {
+    console.warn("[events] Falta callback onAddProduct (se omite Enter/click).");
+  }
+
+  // Asegura <datalist id="productSuggestions">
+  let suggestionList = document.getElementById("productSuggestions");
+  if (!suggestionList) {
+    suggestionList = document.createElement("datalist");
+    suggestionList.id = "productSuggestions";
+    productInput.setAttribute("list", "productSuggestions");
+    productInput.insertAdjacentElement("afterend", suggestionList);
+  }
+
+  // Enter para añadir
+  productInput.addEventListener("keydown", (event) => {
     if (event.key === "Enter") {
       event.preventDefault();
-      handleAddProduct();
+      onAddProduct && onAddProduct();
     }
   });
 
+  // Autocomplete en tiempo real
   productInput.addEventListener("input", (e) => {
-    const value = e.target.value;
-    const matches = getMatchProducts(value);
-
+    const value = e.target.value.trim();
+    const matches = value ? getMatchProducts(value) : [];
     suggestionList.innerHTML = "";
-
     matches.forEach(name => {
       const option = document.createElement("option");
       option.value = name;
@@ -30,42 +45,27 @@ export function setupGlobalEvents() {
     });
   });
 
-  // Detectar selección y añadir producto directamente
-  // productInput.addEventListener("change", (e) => {
-  //   const value = e.target.value.trim();
+  // Click en botón (solo si existe)
+  if (addBtn) {
+    addBtn.addEventListener("click", () => onAddProduct && onAddProduct());
+  } else {
+    console.info("[events] No hay #addButton (ok, se omite listener de click).");
+  }
 
-  //   // Comprobar si el valor seleccionado es una sugerencia
-  //   const matches = getMatchProducts(value);
-  //   if (matches.includes(value)) {
-  //     handleAddProduct();
-  //     productInput.value = ""; // limpiar input
-  //   }
-  // });
-
-  document.getElementById("addButton").addEventListener("click", handleAddProduct);
-
-  // Drag & Drop para añadir desde productos frecuentes
+  // Drag & Drop
   currentUl.addEventListener("dragenter", (e) => {
     e.preventDefault();
-    console.log("dragenter sobre currentList");
     currentUl.classList.add("dragover");
   });
-
-  currentUl.addEventListener("dragover", (e) => {
-    e.preventDefault();
-  });
-
+  currentUl.addEventListener("dragover", (e) => e.preventDefault());
   currentUl.addEventListener("dragleave", (e) => {
     e.preventDefault();
-    console.log("dragleave sobre currentList");
     currentUl.classList.remove("dragover");
   });
-
   currentUl.addEventListener("drop", (e) => {
     e.preventDefault();
-    const name = e.dataTransfer.getData("text/plain");
     currentUl.classList.remove("dragover");
-
+    const name = e.dataTransfer.getData("text/plain");
     if (addToCurrentList(name)) {
       renderLists();
       showToast(`Añadido a la lista: ${name}`, "success");
