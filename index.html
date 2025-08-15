@@ -5,19 +5,36 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Smart Shopping List</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t || 'light');
+      } catch (e) { }
+    })();
+  </script>
   <link rel="stylesheet" href="style.css" />
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#007bff" />
 </head>
 
 <body>
+  <div class="theme-toggle-wrap">
+    <button id="themeToggle" class="theme-switch" aria-label="Cambiar tema" aria-pressed="false" title="Cambiar tema">
+      <span class="sun">☀️</span>
+      <span class="moon">🌙</span>
+      <span class="knob"></span>
+    </button>
+  </div>
+
   <h1>Lista de la compra</h1>
   <div class="container">
-    
+
     <section>
       <h2>Lista para proxima compra</h2>
       <ul id="currentList"></ul>
-  
+
       <h2>Recordar producto</h2>
       <div class="input-group">
         <input type="text" id="productInput" placeholder="Añadir nuevo producto" list="productSuggestions" />
@@ -37,13 +54,18 @@
   <script type="module" src="main.js"></script>
   <script>
     if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/serviceWorker.js')
-          .then(reg => console.log('Service Worker registrado:', reg))
-          .catch(err => console.error('Error al registrar SW:', err));
-      });
+      if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
+        navigator.serviceWorker.getRegistrations?.().then(rs => rs.forEach(r => r.unregister()));
+      } else {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/serviceWorker.js')
+            .then(reg => console.log('Service Worker registrado:', reg))
+            .catch(err => console.error('Error al registrar SW:', err));
+        });
+      }
     }
   </script>
+
 </body>
 
 </html>
