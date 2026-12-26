@@ -58,7 +58,7 @@
         navigator.serviceWorker.getRegistrations?.().then(rs => rs.forEach(r => r.unregister()));
       } else {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('/serviceWorker.js')
+          navigator.serviceWorker.register('serviceworker.js')
             .then(reg => console.log('Service Worker registrado:', reg))
             .catch(err => console.error('Error al registrar SW:', err));
         });
