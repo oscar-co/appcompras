@@ -11,6 +11,8 @@ jobs:
     steps:
     - name: Checkout repo
       uses: actions/checkout@v4
+      with:
+        persist-credentials: false
 
     - name: Setup SSH access to VPS
       run: |
@@ -21,5 +23,11 @@ jobs:
 
     - name: Rsync to VPS /appcompras
       run: |
-        rsync -avz --delete -e "ssh -i ~/.ssh/github_deploy" \
-          ./ root@31.97.77.157:/var/www/ocoprojects.online/appcompras/
+        rsync -avz --delete --delete-excluded \
+          --exclude='/.git/' \
+          --exclude='/.github/' \
+          --exclude='/.gitignore' \
+          --exclude='/README.md' \
+          --exclude='/devserver.py' \
+          -e "ssh -i ~/.ssh/github_deploy" \
+          ./ root@31.97.77.157:/var/www/oscarqa.es/appcompras/
